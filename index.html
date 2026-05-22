@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Estate King</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background-color: #f4f6f9;
+        }
+
+        /* HEADER */
+
+        .header{
+            height: 85px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 60px;
+            background: linear-gradient(90deg, #008080, #00b3b3);
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img{
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            background-color: white;
+        }
+
+        .logo-section h2{
+            color: white;
+            font-size: 30px;
+        }
+
+        .menu{
+            display: flex;
+            gap: 35px;
+        }
+
+        .menu p{
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu p:hover{
+            color: yellow;
+        }
+
+        /* BANNER */
+
+        .banner{
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+
+        /* PROJECT */
+
+        .project,
+        .mall{
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin: 40px;
+            padding: 30px;
+            border-radius: 40px;
+            background-color: rgb(56, 105, 105);
+            color: white;
+            transition: 0.4s;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .project img,
+        .mall img{
+            width: 350px;
+            height: 250px;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+
+        .project:hover{
+            background-color: burlywood;
+            color: black;
+        }
+
+        .mall:hover{
+            background-color: crimson;
+        }
+
+        h1{
+            font-size: 26px;
+            line-height: 1.5;
+        }
+
+        /* ICON SECTION */
+
+        .icon-section{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin: 60px 40px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .icon-text{
+            width: 350px;
+        }
+
+        .icon-text h2{
+            font-size: 40px;
+            color: teal;
+            margin-bottom: 20px;
+        }
+
+        .icon-text p{
+            font-size: 20px;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .icon img{
+            width: 450px;
+            height: 450px;
+        }
+
+        /* PRODUCT SECTION */
+
+        .product-title{
+            text-align: center;
+            font-size: 45px;
+            color: teal;
+            margin-top: 50px;
+        }
+
+        .flat-container{
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 50px;
+        }
+
+        .flat1{
+            width: 320px;
+            background-color: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+            transition: 0.4s;
+        }
+
+        .flat1:hover{
+            transform: translateY(-10px);
+        }
+
+        .flat1 img{
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .flat-content{
+            padding: 20px;
+        }
+
+        .flat-content h2{
+            margin-bottom: 10px;
+        }
+
+        .flat-content p{
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .price{
+            font-size: 28px;
+            color: teal;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .buy-btn,
+        .details-btn{
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .buy-btn{
+            background: linear-gradient(90deg, teal, #00b3b3);
+        }
+
+        .buy-btn:hover{
+            background: green;
+        }
+
+        .details-btn{
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+        }
+
+        .details-btn:hover{
+            background: #d84315;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo-section">
+            <img src="\images.png" alt="logo">
+            <h2>Realestate Raipur King</h2>
+        </div>
+
+        <div class="menu">
+            <p onclick="goHome()">Home</p>
+            <p onclick="showAbout()">About</p>
+            <p onclick="showProjects()">Projects</p>
+            <p onclick="contactUs()">Contact</p>
+        </div>
+
+    </div>
+
+    <!-- BANNER -->
+
+    <img src="\real estate .png"
+        alt="real estate"
+        class="banner">
+
+    <!-- PROJECT SECTION -->
+
+    <div class="project">
+
+        <img src="\download .png" alt="project">
+
+        <h1>
+            This project is located on Raipur Ring Road No.1.
+            The project worth is 1.5 billion dollars.
+            This project is near Magneto Mall on Surajpur side.
+        </h1>
+
+    </div>
+
+    <!-- MALL SECTION -->
+
+    <div class="mall">
+
+        <img src="\bhilai.png" alt="mall">
+
+        <h1>
+            This project is located in Bhilai city.
+            Its worth is 1456 CR and many investors are connected
+            with this project from different locations.
+        </h1>
+
+    </div>
+
+    <!-- ICON SECTION -->
+
+    <div class="icon-section">
+
+        <div class="icon-text">
+
+            <h2>Luxury Living</h2>
+
+            <p>
+                We provide premium real estate projects with
+                modern architecture and luxury apartments.
+            </p>
+
+        </div>
+
+        <div class="icon">
+            <img src="\icon.png" alt="icon">
+        </div>
+
+        <div class="icon-text">
+
+            <h2>Smart Investment</h2>
+
+            <p>
+                Invest in trusted real estate projects with high
+                future growth and world-class infrastructure.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCT SECTION -->
+
+    <h1 class="product-title">Luxury Flats</h1>
+
+    <div class="flat-container">
+
+        <!-- CARD 1 -->
+
+        <div class="flat1">
+
+            <img src="home.png" alt="flat">
+
+            <div class="flat-content">
+
+                <h2>Premium Apartment</h2>
+
+                <p>
+                    3BHK luxury apartment with swimming pool,
+                    garden and parking area.
+                </p>
+
+                <div class="price">$13 / Sq Ft</div>
+
+                <button class="buy-btn"
+                    onclick="buyFlat('Premium Apartment','$13 / Sq Ft')">
+                    Buy Now
+                </button>
+
+                <button class="details-btn"
+                    onclick="showDetails('Premium Apartment')">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="flat1">
+
+            <img src="\appartment.png" alt="flat">
+
+            <div class="flat-content">
+
+                <h2>Modern Flat</h2>
+
+                <p>
+                    Premium residential flat near shopping mall
+                    and smart city location.
+                </p>
+
+                <div class="price">$18 / Sq Ft</div>
+
+                <button class="buy-btn"
+                    onclick="buyFlat('Modern Flat','$18 / Sq Ft')">
+                    Buy Now
+                </button>
+
+                <button class="details-btn"
+                    onclick="showDetails('Modern Flat')">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="flat1">
+
+            <img src="\house .png" alt="flat">
+
+            <div class="flat-content">
+
+                <h2>Royal Residency</h2>
+
+                <p>
+                    High quality luxury apartment with clubhouse
+                    and modern facilities.
+                </p>
+
+                <div class="price">$22 / Sq Ft</div>
+
+                <button class="buy-btn"
+                    onclick="buyFlat('Royal Residency','$22 / Sq Ft')">
+                    Buy Now
+                </button>
+
+                <button class="details-btn"
+                    onclick="showDetails('Royal Residency')">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <h1 class="product-title">normal homes</h1>
+
+    <div class="flat-container">
+
+        <!-- CARD 1 -->
+
+        <div class="flat1">
+
+            <img src="\h.png" alt="flat">
+
+            <div class="flat-content">
+
+                <h2>Premium Apartment</h2>
+
+                <p>
+                    3BHK luxury apartment with swimming pool,
+                    garden and parking area.
+                </p>
+
+                <div class="price">$13 / Sq Ft</div>
+
+                <button class="buy-btn"
+                    onclick="buyFlat('Premium Apartment','$13 / Sq Ft')">
+                    Buy Now
+                </button>
+
+                <button class="details-btn"
+                    onclick="showDetails('Premium Apartment')">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="flat1">
+
+            <img src="\duplexhouse.png" alt="flat">
+
+            <div class="flat-content">
+
+                <h2>Modern Flat</h2>
+
+                <p>
+                    Premium residential flat near shopping mall
+                    and smart city location.
+                </p>
+
+                <div class="price">$18 / Sq Ft</div>
+
+                <button class="buy-btn"
+                    onclick="buyFlat('Modern Flat','$18 / Sq Ft')">
+                    Buy Now
+                </button>
+
+                <button class="details-btn"
+                    onclick="showDetails('Modern Flat')">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="flat1">
+
+            <img src="\americanhouse.png" alt="flat">
+
+            <div class="flat-content">
+
+                <h2>Royal Residency</h2>
+
+                <p>
+                    High quality luxury apartment with clubhouse
+                    and modern facilities.
+                </p>
+
+                <div class="price">$22 / Sq Ft</div>
+
+                <button class="buy-btn"
+                    onclick="buyFlat('Royal Residency','$22 / Sq Ft')">
+                    Buy Now
+                </button>
+
+                <button class="details-btn"
+                    onclick="showDetails('Royal Residency')">
+                    View Details
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // BUY FUNCTION
+
+        function buyFlat(flatName, price){
+
+            alert(
+                "Congratulations 🎉\n\n" +
+                "You selected: " + flatName +
+                "\nPrice: " + price +
+                "\n\nOur team will contact you soon."
+            );
+
+            console.log("Flat Purchased:", flatName, price);
+        }
+
+        // DETAILS FUNCTION
+
+        function showDetails(flatName){
+
+            alert(
+                flatName +
+                "\n\nThis is a luxury property with modern facilities, security, parking and premium location."
+            );
+        }
+
+        // MENU FUNCTIONS
+
+        function goHome(){
+            alert("Welcome to Home Page");
+        }
+
+        function showAbout(){
+            alert("Real Estate King provides luxury apartments and smart investments.");
+        }
+
+        function showProjects(){
+            alert("We have projects in Raipur, Bhilai and other smart city locations.");
+        }
+
+        function contactUs(){
+            alert(
+                "Contact Us\n\nPhone: +91 9876543210\nEmail: realestateking@gmail.com"
+            );
+        }
+
+    </script>
+
+</body>
+</html>
